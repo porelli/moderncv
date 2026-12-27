@@ -1,0 +1,65 @@
+%% start of file `moderncviconswords.sty'.
+%% Copyright 2023-2026 Michele Porelli, moderncv maintainers (github.com/moderncv).
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License version 1.3c,
+% available at http://www.latex-project.org/lppl/.
+
+
+%-------------------------------------------------------------------------------
+%                identification
+%-------------------------------------------------------------------------------
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{moderncviconswords}[2026-06-24 v2.6.1 modern curriculum vitae icons: words]
+
+%-------------------------------------------------------------------------------
+%                symbols definition
+%-------------------------------------------------------------------------------
+% the style of the words is set by \infoiconbold(true|false)
+\newcommand*{\wordssymbol}[1]{\infoiconstyle{#1}~}
+% label of the work authorisation; follows \usspelling(true|false), or can be replaced with \renewcommand*{\worklabel}{<text>}
+\newcommand*{\worklabel}{legally \ifusspelling authorized\else authorised\fi{} to work as}
+\providecommand*{\marvosymbol}[1]{{\fontfamily{mvs}\fontencoding{U}\fontseries{m}\fontshape{n}\selectfont\char#1}}
+
+\renewcommand*{\labelitemi}          {\strut\textcolor{color1}{\marvosymbol{123}}}            % equivalent to \Neutral from marvosym package; alternative: \fontencoding{U}\fontfamily{ding}\selectfont\tiny\symbol{'102}
+%\renewcommand*{\labelitemii}         {\strut\textcolor{color1}{\large\bfseries-}}            % no change from default in moderncv.cls
+%\renewcommand*{\labelitemiii}        {\strut\textcolor{color1}{\rmfamily\textperiodcentered}}% no change from default in moderncv.cls
+%\renewcommand*{\labelitemiv}         {\labelitemiii}                                         % no change from default in moderncv.cls
+
+\renewcommand*{\addresssymbol}            {}
+\renewcommand*{\mobilephonesymbol}        {\wordssymbol{mobile}}
+\renewcommand*{\fixedphonesymbol}         {\wordssymbol{phone}}
+\renewcommand*{\faxphonesymbol}           {\wordssymbol{fax}}
+\renewcommand*{\emailsymbol}              {\wordssymbol{email}}
+\renewcommand*{\homepagesymbol}           {\wordssymbol{web}}
+\renewcommand*{\bornsymbol}               {\wordssymbol{born}}
+\renewcommand*{\linkedinsocialsymbol}     {\wordssymbol{linkedin}}
+\renewcommand*{\xingsocialsymbol}         {\wordssymbol{xing}}
+\renewcommand*{\twittersocialsymbol}      {\wordssymbol{twitter}}
+\renewcommand*{\blueskysocialsymbol}      {\wordssymbol{bluesky}}
+\renewcommand*{\mastodonsocialsymbol}     {\wordssymbol{mastodon}}
+\renewcommand*{\githubsocialsymbol}       {\wordssymbol{github}}
+\renewcommand*{\gitlabsocialsymbol}       {\wordssymbol{gitlab}}
+\renewcommand*{\codebergsocialsymbol}     {\wordssymbol{codeberg}}
+\renewcommand*{\stackoverflowsocialsymbol}{\wordssymbol{stackoverflow}}
+\renewcommand*{\bitbucketsocialsymbol}    {\wordssymbol{bitbucket}}
+\renewcommand*{\mediumsocialsymbol}       {\wordssymbol{medium}}
+\renewcommand*{\orcidsocialsymbol}        {\wordssymbol{orcid}}
+\renewcommand*{\researchgatesocialsymbol} {\wordssymbol{researchgate}}
+\renewcommand*{\googlescholarsocialsymbol}{\wordssymbol{scholar}}
+\renewcommand*{\arxivsocialsymbol}        {\wordssymbol{arxiv}}
+\renewcommand*{\telegramsocialsymbol}     {\wordssymbol{telegram}}
+\renewcommand*{\whatsappsocialsymbol}     {\wordssymbol{whatsapp}}
+\renewcommand*{\signalsocialsymbol}       {\wordssymbol{signal}}
+\renewcommand*{\matrixsocialsymbol}       {\wordssymbol{matrix}}
+\renewcommand*{\youtubesocialsymbol}      {\wordssymbol{youtube}}
+\renewcommand*{\instagramsocialsymbol}    {\wordssymbol{instagram}}
+\renewcommand*{\worksymbol}               {\wordssymbol{\worklabel}}
+
+\renewcommand*{\listitemsymbol}      {\labelitemi~}
+
+
+\endinput
+
+
+%% end of file `moderncviconswords.sty'.
