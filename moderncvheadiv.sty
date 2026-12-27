@@ -46,6 +46,14 @@
 \renewcommand*{\lastnamestyle}[1]{{\namefont\textcolor{lastnamecolor}{#1}}}
 
 
+% puts a symbol in a box 1em wide, or wider if needed (e.g. "letters" or "words" icons), so it doesn't overlap the following text
+% usage: \headsymbolbox{<symbol>}
+\newsavebox{\headsymbolsavebox}
+\DeclareRobustCommand*{\headsymbolbox}[1]{%
+  \sbox{\headsymbolsavebox}{#1}%
+  \ifdim\wd\headsymbolsavebox>1.0em\hbox{#1}\else\hbox to 1.0em{#1}\fi}
+
+
 %-------------------------------------------------------------------------------
 %                resume head definition
 %-------------------------------------------------------------------------------
@@ -109,15 +117,17 @@
       \ifthenelse{\isundefined{\@addressstreet}}{}{\makenewline\addresssymbol\@addressstreet%
         \ifthenelse{\equal{\@addresscity}{}}{}{\makenewline\@addresscity}% if \addresstreet is defined, \addresscity and \addresscountry will always be defined but could be empty
         \ifthenelse{\equal{\@addresscountry}{}}{}{\makenewline\@addresscountry}}%
-      \ifthenelse{\isundefined{\@born}}{}{\makenewline\hbox to 1.0em{\bornsymbol}~\@born}%
+      \ifthenelse{\isundefined{\@born}}{}{\makenewline\headsymbolbox{\bornsymbol}~\@born}%
       \collectionloop{phones}{% the key holds the phone type (=symbol command prefix), the item holds the number
-        \makenewline\hbox to 1.0em{\csname\collectionloopkey phonesymbol\endcsname}~\collectionloopitem}%
-      \ifthenelse{\isundefined{\@email}}{}{\makenewline\hbox to 1.0em{\emailsymbol}~\emaillink{\@email}}%
-      \ifthenelse{\isundefined{\@homepage}}{}{\makenewline\hbox to 1.0em{\homepagesymbol}~%
-        \ifthenelse{\equal{\@homepageprotocol}{http}}{\httplink{\@homepage}}{\httpslink{\@homepage}}}%
+        \makenewline\headsymbolbox{\csname\collectionloopkey phonesymbol\endcsname}~\collectionloopitem}%
+      \ifthenelse{\isundefined{\@email}}{}{\makenewline\headsymbolbox{\emailsymbol}~\infotextstyle{\emaillink{\@email}}}%
+      \ifthenelse{\isundefined{\@homepage}}{}{\makenewline\headsymbolbox{\homepagesymbol}~%
+        \homepagelink}%
       \collectionloop{socials}{% the key holds the social type (=symbol command prefix), the item holds the link
-        \makenewline\hbox to 1.0em{\hss\csname\collectionloopkey socialsymbol\endcsname\hss}~\collectionloopitem}%
-      \ifthenelse{\isundefined{\@extrainfo}}{}{\makenewline\@extrainfo}}\fi}
+        \makenewline\headsymbolbox{\hss\csname\collectionloopkey socialsymbol\endcsname\hss}~\collectionloopitem}%
+      \ifthenelse{\isundefined{\@work}}{}{\makenewline\headsymbolbox{\worksymbol}~\infotextstyle{\@work}}%
+      \ifthenelse{\isundefined{\@extrainfo}}{}{\makenewline\@extrainfo}%
+      \ifthenelse{\isundefined{\@dateinfo}}{}{\makenewline\@dateinfo}}\fi}
 
 
 %-------------------------------------------------------------------------------
@@ -160,13 +170,15 @@
           \ifthenelse{\equal{\@addresscity}{}}{}{\makenewline\@addresscity}% if \addresstreet is defined, \addresscity and \addresscountry will always be defined but could be empty
           \ifthenelse{\equal{\@addresscountry}{}}{}{\makenewline\@addresscountry}}%
         \collectionloop{phones}{% the key holds the phone type (=symbol command prefix), the item holds the number
-          \makenewline\hbox to 1.0em{\csname\collectionloopkey phonesymbol\endcsname}~\collectionloopitem}%
-        \ifthenelse{\isundefined{\@email}}{}{\makenewline\hbox to 1.0em{\emailsymbol}~\emaillink{\@email}}%
-        \ifthenelse{\isundefined{\@homepage}}{}{\makenewline\hbox to 1.0em{\homepagesymbol}~%
-          \ifthenelse{\equal{\@homepageprotocol}{http}}{\httplink{\@homepage}}{\httpslink{\@homepage}}}%
+          \makenewline\headsymbolbox{\csname\collectionloopkey phonesymbol\endcsname}~\collectionloopitem}%
+        \ifthenelse{\isundefined{\@email}}{}{\makenewline\headsymbolbox{\emailsymbol}~\infotextstyle{\emaillink{\@email}}}%
+        \ifthenelse{\isundefined{\@homepage}}{}{\makenewline\headsymbolbox{\homepagesymbol}~%
+          \homepagelink}%
         \collectionloop{socials}{% the key holds the social type (=symbol command prefix), the item holds the link
-          \makenewline\hbox to 1.0em{\hss\csname\collectionloopkey socialsymbol\endcsname\hss}~\collectionloopitem}%
-        \ifthenelse{\isundefined{\@extrainfo}}{}{\makenewline\@extrainfo}}}%
+          \makenewline\headsymbolbox{\hss\csname\collectionloopkey socialsymbol\endcsname\hss}~\collectionloopitem}%
+        \ifthenelse{\isundefined{\@work}}{}{\makenewline\headsymbolbox{\worksymbol}~\infotextstyle{\@work}}%
+        \ifthenelse{\isundefined{\@extrainfo}}{}{\makenewline\@extrainfo}%
+        \ifthenelse{\isundefined{\@dateinfo}}{}{\makenewline\@dateinfo}}}%
     % ensure no extra spacing after \makelettertitle due to a possible blank line
     %\ignorespacesafterend% not working
     \par\vspace{-\baselineskip}\vspace{-\parskip}\fi}
