@@ -6,6 +6,8 @@ version next
 - Fix "Arithmetic overflow" in cvcolumns when every column sets a width (#311)
 - Treat a \cventry description containing only whitespace as empty (#312)
 - Add Bluesky social icon, set with \social[bluesky]{<handle>} (#318)
+- Keep the page numbers when the last page is full: the "lastpage" label is now
+  written after the last page is shipped out (LaTeX 2020-10 or later)
 
 version 2.6.1 (24 Jun 2026)
 - Allow the customisation of the contemporary style (#297)

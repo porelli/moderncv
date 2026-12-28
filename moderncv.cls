@@ -149,7 +149,13 @@
           \fancypagestyle{plain}{%
             \fancyfoot[r]{\parbox[b]{\pagenumberwidth}{\color{color2}\pagenumberfont\strut\thepage/\protect\NoHyper\pageref{lastpage}\protect\endNoHyper}}}% the parbox is required to ensure alignment with a possible center footer (e.g., as in the casual style)
           \pagestyle{plain}}{}}\fi}%
-  \AtEndDocument{\label{lastpage}}}
+  % the label is written once the last page is shipped out: with \AtEndDocument, it was lost when the last
+  % page was full (it fell onto an empty page, which is not shipped out), and the page numbers disappeared
+  % (the label has the fields of hyperref, which moderncv loads)
+  \IfFormatAtLeastTF{2020/10/01}%
+    {\AddToHook{enddocument/afterlastpage}{%
+      \immediate\write\@auxout{\string\newlabel{lastpage}{{}{\thepage}{}{}{}}}}}%
+    {\AtEndDocument{\label{lastpage}}}}
 \pagestyle{plain}
 
 % reduced list spacing
