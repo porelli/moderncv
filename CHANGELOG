@@ -8,6 +8,12 @@ version next
 - Add Bluesky social icon, set with \social[bluesky]{<handle>} (#318)
 - Keep the page numbers when the last page is full: the "lastpage" label is now
   written after the last page is shipped out (LaTeX 2020-10 or later)
+- Add \breakablecventriestrue, letting a \cventry break across pages in the
+  casual and classic styles
+- Add an optional annotation after the dates of \cventry, e.g.
+  \cventry{2017--2020}[full-time]{...}, set by \cventrydates and \cventrynotestyle
+- Add \cvsubentry, an entry nested under the previous \cventry (e.g. several roles
+  at one employer), indented with \cvsubentrysymbol in the casual and classic styles
 
 version 2.6.1 (24 Jun 2026)
 - Allow the customisation of the contemporary style (#297)

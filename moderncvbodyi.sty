@@ -125,7 +125,11 @@
     {}%
     {\listitemsymbol\hspace{\listitemsymbolspace}\begin{minipage}[t]{\listdoubleitemcolumnwidth-\listitemsymbolspace}#3\end{minipage}}}}
 
-\renewcommand*{\cventry}[7][.25em]{%
+% the annotation of the years goes on its own line in the hints column
+\renewcommand*{\cventrydates}[2]{#1\\\cventrynotestyle{#2}}
+
+% \cventry, kept on one page: a \cvitem row
+\newcommand*{\cventry@unbreakable}[7][.25em]{%
   \cvitem[#1]{#2}{%
     {\bfseries#3}%
     \ifthenelse{\equal{#4}{}}{}{, {\slshape#4}}%
@@ -134,6 +138,105 @@
     \strut%
     \ifblank{#7}{\@tempswatrue}{\@tempswafalse}\if@tempswa%
     \else{\newline{}\begin{minipage}[t]{\linewidth}\small#7\end{minipage}}\fi}}
+
+% \cventry, allowed to break across pages (\breakablecventriestrue): a one-item
+% list whose label is the hint, so that the description is ordinary text.
+% - The header lines stay on one page, and with the first line of the
+%   description.
+% - The label depth is hidden, so a multi-line hint does not push the
+%   description down. If the hint is taller than the rest of the entry, space is
+%   added after the entry so that the next one does not overlap it.
+% - The header and the first line of the description are as far apart as in
+%   the unbreakable layout.
+% - The list depth and label lengths are reset in the description, so lists
+%   there look the same as in the unbreakable layout.
+% - Entries are spaced by \baselineskip plus the optional argument. (The
+%   unbreakable layout is a vertically centred tabular, whose spacing varies
+%   with the number of lines.)
+% - Inside a box (a minipage, a table cell...), where pages cannot break, the
+%   unbreakable layout is used.
+\@initializelength{\cventry@smallbaselineskip}
+\@initializelength{\cventry@labelsep}
+\@initializelength{\cventry@labelwidth}
+\@initializelength{\cventry@indent}% 0pt for \cventry, \cvsubentryindent for \cvsubentry
+\@initializelength{\cventry@hintspan}% from the first to the last baseline of the hint
+\@initializelength{\cventry@hintlastdepth}% depth of the last line of the hint
+\@initializelength{\cventry@start}% \pagetotal at the first baseline of the entry
+\@initializelength{\cventry@span}% from the first to the last baseline of the entry
+\newcommand*{\cventry@makelabel}[1]{%
+  \setbox\z@\hbox{\parbox[t]{\hintscolumnwidth}{\raggedleft\hintstyle{#1}\par\global\cventry@hintlastdepth\prevdepth}}%
+  \global\cventry@hintspan\dimexpr\dp\z@-\cventry@hintlastdepth\relax%
+  \dp\z@\z@\box\z@}
+\newcommand*{\cventry@breakable}[7][.25em]{%
+  \setlength{\cventry@labelsep}{\labelsep}%
+  \setlength{\cventry@labelwidth}{\labelwidth}%
+  \begin{list}{}{%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+    \setlength{\labelwidth}{\hintscolumnwidth}%
+    \setlength{\labelsep}{\separatorcolumnwidth+\cventry@indent}%
+    \setlength{\leftmargin}{\hintscolumnwidth+\separatorcolumnwidth+\cventry@indent}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \let\makelabel\cventry@makelabel}%
+  \item[#2]%
+    {\interlinepenalty\@M% the header lines stay together
+    \ifdim\cventry@indent>\z@\leavevmode\llap{\makebox[\cventry@indent][l]{\cvsubentrysymbol}}\fi% the symbol of a \cvsubentry
+    {\bfseries#3}%
+    \ifthenelse{\equal{#4}{}}{}{, {\slshape#4}}%
+    \ifthenelse{\equal{#5}{}}{}{, #5}%
+    \ifthenelse{\equal{#6}{}}{}{, #6}%
+    \strut\par}%
+    \setlength{\cventry@start}{\pagetotal}%
+    \ifblank{#7}{\@tempswatrue}{\@tempswafalse}\if@tempswa%
+    \else%
+      \nobreak%
+      {\small\global\cventry@smallbaselineskip\baselineskip}%
+      \vskip\dimexpr\normalbaselineskip-\cventry@smallbaselineskip\relax\nobreak%
+      {\small%
+        \@listdepth\z@%
+        \setlength{\labelsep}{\cventry@labelsep}%
+        \setlength{\labelwidth}{\cventry@labelwidth}%
+        #7\par}%
+    \fi%
+    % make room for the rest of a hint that is taller than the entry (unless the
+    % page broke within the entry: then \pagetotal went back)
+    \setlength{\cventry@span}{\pagetotal-\cventry@start}%
+    \ifdim\cventry@span<\z@\else\ifdim\cventry@span<\cventry@hintspan%
+      \nobreak\kern\dimexpr\cventry@hintspan-\cventry@span+\cventry@hintlastdepth-\prevdepth\relax%
+      \prevdepth\cventry@hintlastdepth%
+    \fi\fi%
+  \end{list}%
+  \par\addvspace{#1}}
+
+% \cvsubentry, kept on one page: a \cvitem row whose main column is indented
+\newcommand*{\cvsubentry@unbreakable}[7][.25em]{%
+  \cvitem[#1]{#2}{%
+    \makebox[\cvsubentryindent][l]{\cvsubentrysymbol}%
+    \begin{minipage}[t]{\linewidth-\cvsubentryindent}%
+      {\bfseries#3}%
+      \ifthenelse{\equal{#4}{}}{}{, {\slshape#4}}%
+      \ifthenelse{\equal{#5}{}}{}{, #5}%
+      \ifthenelse{\equal{#6}{}}{}{, #6}%
+      \strut%
+      \ifblank{#7}{\@tempswatrue}{\@tempswafalse}\if@tempswa%
+      \else{\newline{}\begin{minipage}[t]{\linewidth}\small#7\end{minipage}}\fi%
+    \end{minipage}}}
+
+\renewcommand*{\cventry}{%
+  \setlength{\cventry@indent}{0pt}%
+  \let\cventry@next\cventry@unbreakable%
+  \ifbreakablecventries\ifinner\else\let\cventry@next\cventry@breakable\fi\fi%
+  \cventry@next}
+
+\renewcommand*{\cvsubentry}{%
+  \setlength{\cventry@indent}{\cvsubentryindent}%
+  \let\cventry@next\cvsubentry@unbreakable%
+  \ifbreakablecventries\ifinner\else\let\cventry@next\cventry@breakable\fi\fi%
+  \cventry@next}
 
 \@initializebox{\cvitemwithcommentbox}
 \@initializelength{\cvitemwithcommentskilllength}

@@ -367,6 +367,10 @@
 % usage: \usspellingfalse (default, AU/UK spelling, e.g. "authorised") or \usspellingtrue (US spelling, e.g. "authorized")
 \newif\ifusspelling\usspellingfalse
 
+% whether a \cventry may break across pages (currently honoured by the casual and classic styles)
+% usage: \breakablecventriesfalse (default, each entry is kept on one page) or \breakablecventriestrue
+\newif\ifbreakablecventries\breakablecventriesfalse
+
 % renders the homepage as a link, honouring its protocol and optional title
 % usage: \homepagelink
 \newcommand*{\homepagelink}{%
@@ -625,8 +629,43 @@
 \newcommand*{\cvlistdoubleitem}[3][\listitemsymbol]{}
 
 % makes a typical resume job / education entry
-% usage: \cventry[spacing]{years}{degree/job title}{institution/employer}{localization}{optional: grade/...}{optional: comment/job description}
+% usage: \cventry[spacing]{years}[optional: annotation]{degree/job title}{institution/employer}{localization}{optional: grade/...}{optional: comment/job description}
+% where the annotation qualifies the years, e.g. "full-time" or "part-time" (see \cventrydates)
+% (the body styles define \cventry without the annotation; moderncv adds it at the beginning of the document)
 \newcommand*{\cventry}[7][.25em]{}
+
+% typesets the years of a \cventry or \cvsubentry with their annotation; the body styles may redefine it
+% usage: \cventrydates{years}{annotation}
+\newcommand*{\cventrynotestyle}[1]{\textit{#1}}
+\newcommand*{\cventrydates}[2]{#1, \cventrynotestyle{#2}}
+
+% makes a resume entry nested under the previous \cventry, such as one of several roles at the same employer
+% (the casual and classic styles indent it by \cvsubentryindent, with \cvsubentrysymbol; the other styles typeset it as a \cventry)
+% usage: \cvsubentry[spacing]{years}{job title}{team/employer}{localization}{optional: grade/...}{optional: comment/job description}
+\newcommand*{\cvsubentry}{\moderncv@bodycventry}% the body style's \cventry (see \@moderncvaddentryannotation)
+\newlength{\cvsubentryindent}\setlength{\cvsubentryindent}{1.5em}
+% symbol set in the indent before a \cvsubentry title (set it to empty to remove it)
+% usage: \renewcommand*{\cvsubentrysymbol}{<symbol>}
+\newcommand*{\cvsubentrysymbol}{\listitemsymbol}
+
+% adds the optional annotation argument to \cventry and \cvsubentry, as defined by the body style (or the user)
+% when no annotation is given, the body's command receives exactly the same arguments as before
+% usage: \@moderncvaddentryannotation{command}{name under which to keep the body's command}
+\newcommand*{\@moderncvaddentryannotation}[2]{%
+  \expandafter\let\csname #2\endcsname#1%
+  \RenewDocumentCommand{#1}{omommmmm}{\expandafter\@moderncventry\csname #2\endcsname{##1}{##2}{##3}{##4}{##5}{##6}{##7}{##8}}}
+% usage: \@moderncventry{body command}{spacing}{years}{annotation}{title}{employer}{localization}{grade}{description}
+% (the years are passed as tokens, not in a macro, as some styles re-read them, e.g. in TikZ nodes)
+\newcommand*{\@moderncventry}[9]{%
+  \IfNoValueTF{#4}%
+    {\@moderncventry@call{#1}{#2}{#3}}%
+    {\ifblank{#4}{\@moderncventry@call{#1}{#2}{#3}}{\@moderncventry@call{#1}{#2}{\cventrydates{#3}{#4}}}}%
+  {#5}{#6}{#7}{#8}{#9}}
+% usage: \@moderncventry@call{body command}{spacing}{years}, followed by the other arguments
+\newcommand*{\@moderncventry@call}[3]{\IfNoValueTF{#2}{#1{#3}}{#1[#2]{#3}}}
+\AtBeginDocument{%
+  \@moderncvaddentryannotation{\cventry}{moderncv@bodycventry}%
+  \@moderncvaddentryannotation{\cvsubentry}{moderncv@bodycvsubentry}}
 
 % makes a resume entry with a proficiency comment
 % usage: \cvitemwithcomment[spacing]{header}{text}{comment}

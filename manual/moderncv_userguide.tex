@@ -95,7 +95,7 @@
   belowcaptionskip=0.75\baselineskip,
   % frame=L,
   emph={
-    cvitem, cventry, cvdoubleentry, cvdoubleitem, cvtripleitem, cvlistitem, cvlistdoubleitem, cvcolumns, moderncvstyle, moderncvcolor,
+    cvitem, cventry, cvsubentry, cvdoubleentry, cvdoubleitem, cvtripleitem, cvlistitem, cvlistdoubleitem, cvcolumns, moderncvstyle, moderncvcolor,
     cvskill, cvskilllegend, cvskillplainlegend, cvskillhead, cvskillentry, nopagenumbers,
     name, born, address, email, link, social, phone, homepage, extrainfo, photo, quote, section, subsection, setlength, NewDocumentCommand, definecolor, colorlet, cvitemwithcomment,
     recipient, subject, opening, closing, signature, postscript, enclosure, makelettertitle, makeletterclosing, httplink, httpslink, emaillink
@@ -471,6 +471,35 @@ Alternatively, \code{\\newline\{\}} can be used to break lines in argument 6.
 \begin{lstlisting}
   \cventry{<year--year>}{<degree/job title>}{<institution/employer>}
       {<city>}{<grade>}{<description>}
+\end{lstlisting}
+An optional argument after the date(s) qualifies them, for example \code{full-time} or \code{part-time}.
+The casual and classic styles set it on its own line under the date(s); the other styles set it after them, separated by a comma.
+Its style is set by \code{\\cventrynotestyle}, italic by default; how it is combined with the date(s) is set by \code{\\cventrydates}.
+\begin{lstlisting}
+  \cventry{<year--year>}[<annotation>]{<degree/job title>}
+      {<institution/employer>}{<city>}{<grade>}{<description>}
+  \renewcommand*{\cventrynotestyle}[1]{\textit{#1}}
+  \renewcommand*{\cventrydates}[2]{#1 (\cventrynotestyle{#2})}
+\end{lstlisting}
+
+By default, each \code{\\cventry} is kept on one page.
+With \code{\\breakablecventriestrue}, the casual and classic styles let an entry break across pages instead, for example when its description contains a long \code{itemize} list.
+The header lines of an entry stay together and with the first line of its description.
+Inside a box, such as a minipage, entries are always kept on one page.
+\begin{lstlisting}
+  \breakablecventriestrue
+\end{lstlisting}
+
+\paragraph{\code{\\cvsubentry}}
+A command for an entry nested under the previous \code{\\cventry}, such as one of several roles at the same employer.
+It takes the same arguments as \code{\\cventry}, including the annotation, and the employer can be left empty.
+The casual and classic styles indent it by \code{\\cvsubentryindent} (1.5em by default) and set \code{\\cvsubentrysymbol} (the list item symbol by default) before its title; the other styles typeset it as a \code{\\cventry}.
+\begin{lstlisting}
+  \cventry{2017--Present}[full-time]{Employer}{}{City}{}{}
+  \cvsubentry{2022--Present}{Manager}{}{}{<team>}{<description>}
+  \cvsubentry{2017--2022}{Engineer}{}{}{<team>}{<description>}
+  \setlength{\cvsubentryindent}{2em}
+  \renewcommand*{\cvsubentrysymbol}{}
 \end{lstlisting}
 
 \paragraph{\code{\\cvlistitem}}
